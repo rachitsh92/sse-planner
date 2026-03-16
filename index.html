@@ -1,0 +1,1241 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>90-Day Senior Engineer Prep</title>
+    <style>
+        :root[data-theme="dark"] {
+            --bg: #0d0d14;
+            --bg2: #13131f;
+            --bg3: #1a1a2e;
+            --bg4: #0a0a10;
+            --border: #1e1e30;
+            --border2: #2a2a40;
+            --text: #e2e8f0;
+            --text2: #94a3b8;
+            --text3: #475569;
+            --card: #13131f;
+            --hover: #1a1a2e;
+            --green: #1D9E75;
+            --purple: #7F77DD;
+            --pink: #c084c0;
+            --shadow: 0 2px 12px rgba(0, 0, 0, 0.4);
+            --tag-core-bg: #0a1f15;
+            --tag-core-c: #4ade80;
+            --tag-pat-bg: #0a1525;
+            --tag-pat-c: #60a5fa;
+            --tag-know-bg: #150a25;
+            --tag-know-c: #c084fc;
+            --tag-beh-bg: #1f0a0a;
+            --tag-beh-c: #f87171;
+            --tag-beg-bg: #0a1a10;
+            --tag-beg-c: #34d399;
+            --tag-med-bg: #1a150a;
+            --tag-med-c: #fbbf24;
+            --tag-adv-bg: #1a0a0a;
+            --tag-adv-c: #f87171;
+        }
+
+        :root[data-theme="light"] {
+            --bg: #f8f9fc;
+            --bg2: #ffffff;
+            --bg3: #f1f3f8;
+            --bg4: #e8eaf2;
+            --border: #e2e6f0;
+            --border2: #c8cedd;
+            --text: #1a1d2e;
+            --text2: #5a6380;
+            --text3: #9aa0b8;
+            --card: #ffffff;
+            --hover: #f1f3f8;
+            --green: #0d8a63;
+            --purple: #534AB7;
+            --pink: #993556;
+            --shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+            --tag-core-bg: #dcfce7;
+            --tag-core-c: #166534;
+            --tag-pat-bg: #dbeafe;
+            --tag-pat-c: #1e40af;
+            --tag-know-bg: #ede9fe;
+            --tag-know-c: #5b21b6;
+            --tag-beh-bg: #fee2e2;
+            --tag-beh-c: #991b1b;
+            --tag-beg-bg: #d1fae5;
+            --tag-beg-c: #065f46;
+            --tag-med-bg: #fef3c7;
+            --tag-med-c: #92400e;
+            --tag-adv-bg: #fee2e2;
+            --tag-adv-c: #991b1b;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            font-size: 14px;
+            min-height: 100vh;
+            transition: background 0.2s, color 0.2s
+        }
+
+        /* HEADER */
+        .header {
+            background: var(--bg2);
+            border-bottom: 1px solid var(--border);
+            padding: 18px 24px 14px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: var(--shadow)
+        }
+
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 12px;
+            flex-wrap: wrap
+        }
+
+        .eyebrow {
+            font-size: 10px;
+            letter-spacing: 0.2em;
+            color: var(--purple);
+            text-transform: uppercase;
+            margin-bottom: 4px
+        }
+
+        .htitle {
+            font-size: 19px;
+            font-weight: 700;
+            color: var(--text)
+        }
+
+        .hsub {
+            font-size: 11px;
+            color: var(--text2);
+            margin-top: 3px
+        }
+
+        .hright {
+            text-align: right;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 4px
+        }
+
+        .pct {
+            font-size: 30px;
+            font-weight: 700;
+            color: var(--text);
+            line-height: 1
+        }
+
+        .pctsub {
+            font-size: 11px;
+            color: var(--text2)
+        }
+
+        .saved {
+            font-size: 10px;
+            color: var(--green);
+            opacity: 0;
+            transition: opacity 0.3s
+        }
+
+        .saved.on {
+            opacity: 1
+        }
+
+        .masterbar {
+            height: 6px;
+            background: var(--bg3);
+            border-radius: 3px;
+            margin-top: 12px;
+            overflow: hidden;
+            border: 1px solid var(--border)
+        }
+
+        .masterfill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--purple), var(--pink));
+            border-radius: 3px;
+            transition: width 0.4s
+        }
+
+        .cos {
+            display: flex;
+            gap: 7px;
+            margin-top: 10px;
+            flex-wrap: wrap;
+            align-items: center
+        }
+
+        .cos-label {
+            font-size: 10px;
+            color: var(--text3);
+            font-weight: 600
+        }
+
+        .cotag {
+            font-size: 10px;
+            padding: 2px 10px;
+            border-radius: 20px;
+            font-weight: 600;
+            border: 1px solid
+        }
+
+        /* THEME + ACTIONS BAR */
+        .actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 10px;
+            flex-wrap: wrap
+        }
+
+        .theme-btn {
+            background: var(--bg3);
+            border: 1px solid var(--border2);
+            color: var(--text2);
+            padding: 5px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 11px;
+            font-weight: 600;
+            transition: all 0.15s;
+            display: flex;
+            align-items: center;
+            gap: 5px
+        }
+
+        .theme-btn:hover {
+            background: var(--bg4);
+            color: var(--text)
+        }
+
+        .reset-btn {
+            background: transparent;
+            border: 1px solid var(--border2);
+            color: var(--text3);
+            padding: 5px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 11px;
+            font-weight: 600;
+            transition: all 0.15s;
+            margin-left: auto
+        }
+
+        .reset-btn:hover {
+            border-color: #f87171;
+            color: #f87171
+        }
+
+        /* FILTER BAR */
+        .filterbar {
+            background: var(--bg2);
+            border-bottom: 1px solid var(--border);
+            padding: 10px 24px;
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            align-items: center
+        }
+
+        .filter-group {
+            display: flex;
+            gap: 4px;
+            align-items: center
+        }
+
+        .filter-sep {
+            width: 1px;
+            height: 20px;
+            background: var(--border2);
+            margin: 0 4px
+        }
+
+        .filter-label {
+            font-size: 10px;
+            color: var(--text3);
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            margin-right: 2px
+        }
+
+        .fbtn {
+            border: 1px solid var(--border2);
+            background: transparent;
+            color: var(--text2);
+            padding: 4px 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            transition: all 0.12s
+        }
+
+        .fbtn:hover {
+            background: var(--hover);
+            color: var(--text)
+        }
+
+        .fbtn.on-all {
+            background: var(--purple);
+            border-color: var(--purple);
+            color: #fff
+        }
+
+        .fbtn.on-core {
+            background: var(--tag-core-bg);
+            border-color: var(--tag-core-c);
+            color: var(--tag-core-c)
+        }
+
+        .fbtn.on-pattern {
+            background: var(--tag-pat-bg);
+            border-color: var(--tag-pat-c);
+            color: var(--tag-pat-c)
+        }
+
+        .fbtn.on-know {
+            background: var(--tag-know-bg);
+            border-color: var(--tag-know-c);
+            color: var(--tag-know-c)
+        }
+
+        .fbtn.on-behav {
+            background: var(--tag-beh-bg);
+            border-color: var(--tag-beh-c);
+            color: var(--tag-beh-c)
+        }
+
+        .fbtn.on-beginner {
+            background: var(--tag-beg-bg);
+            border-color: var(--tag-beg-c);
+            color: var(--tag-beg-c)
+        }
+
+        .fbtn.on-medium {
+            background: var(--tag-med-bg);
+            border-color: var(--tag-med-c);
+            color: var(--tag-med-c)
+        }
+
+        .fbtn.on-advanced {
+            background: var(--tag-adv-bg);
+            border-color: var(--tag-adv-c);
+            color: var(--tag-adv-c)
+        }
+
+        .fbtn.on-todo {
+            background: #0a1f15;
+            border-color: var(--green);
+            color: var(--green)
+        }
+
+        .filter-count {
+            font-size: 10px;
+            color: var(--text3);
+            margin-left: 4px
+        }
+
+        [data-theme="light"] .fbtn.on-todo {
+            background: #d1fae5;
+            border-color: #059669;
+            color: #065f46
+        }
+
+        /* TABS */
+        .tabs {
+            display: flex;
+            background: var(--bg2);
+            border-bottom: 1px solid var(--border);
+            overflow-x: auto
+        }
+
+        .tabs::-webkit-scrollbar {
+            height: 0
+        }
+
+        .tab {
+            border: none;
+            background: transparent;
+            border-bottom: 2px solid transparent;
+            padding: 10px 16px;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--text3);
+            white-space: nowrap;
+            transition: all 0.15s;
+            display: flex;
+            align-items: center;
+            gap: 5px
+        }
+
+        .tab.on {
+            color: var(--text)
+        }
+
+        .tab-badge {
+            font-size: 10px;
+            padding: 1px 6px;
+            border-radius: 10px;
+            background: var(--bg3);
+            color: var(--text2)
+        }
+
+        /* CONTENT */
+        .content {
+            padding: 20px 24px;
+            max-width: 960px;
+            margin: 0 auto
+        }
+
+        .sec-body {
+            display: none
+        }
+
+        .sec-body.on {
+            display: block
+        }
+
+        .sec-stats {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 16px;
+            padding: 12px 16px;
+            background: var(--card);
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            flex-wrap: wrap
+        }
+
+        .ss-name {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--text)
+        }
+
+        .ss-bar {
+            flex: 1;
+            min-width: 80px;
+            height: 4px;
+            background: var(--bg3);
+            border-radius: 2px;
+            overflow: hidden
+        }
+
+        .ss-fill {
+            height: 100%;
+            border-radius: 2px;
+            transition: width 0.3s
+        }
+
+        .ss-stat {
+            font-size: 11px;
+            color: var(--text2);
+            white-space: nowrap
+        }
+
+        .phase-lbl {
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--text3);
+            margin: 20px 0 8px;
+            padding-bottom: 6px;
+            border-bottom: 1px solid var(--border)
+        }
+
+        .no-results {
+            padding: 24px 0;
+            color: var(--text3);
+            font-size: 13px;
+            text-align: center
+        }
+
+        /* ITEM */
+        .item {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            padding: 9px 8px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background 0.1s;
+            border: 1px solid transparent;
+            position: relative
+        }
+
+        .item:hover {
+            background: var(--hover)
+        }
+
+        .item.done {
+            opacity: 0.38
+        }
+
+        .item.done .itext {
+            text-decoration: line-through;
+            color: var(--text3)
+        }
+
+        .item.hidden {
+            display: none
+        }
+
+        .box {
+            width: 17px;
+            height: 17px;
+            min-width: 17px;
+            border: 1.5px solid var(--border2);
+            border-radius: 3px;
+            margin-top: 2px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+            font-weight: 700;
+            transition: all 0.12s;
+            flex-shrink: 0
+        }
+
+        .box.on {
+            background: var(--green);
+            border-color: var(--green);
+            color: #fff
+        }
+
+        .itext {
+            flex: 1;
+            font-size: 12px;
+            line-height: 1.55;
+            color: var(--text)
+        }
+
+        .imeta {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            margin-top: 4px;
+            flex-wrap: wrap
+        }
+
+        .tag {
+            font-size: 9px;
+            font-weight: 700;
+            padding: 2px 6px;
+            border-radius: 3px;
+            letter-spacing: 0.05em
+        }
+
+        .tcore {
+            background: var(--tag-core-bg);
+            color: var(--tag-core-c)
+        }
+
+        .tpattern {
+            background: var(--tag-pat-bg);
+            color: var(--tag-pat-c)
+        }
+
+        .tknow {
+            background: var(--tag-know-bg);
+            color: var(--tag-know-c)
+        }
+
+        .tbehav {
+            background: var(--tag-beh-bg);
+            color: var(--tag-beh-c)
+        }
+
+        .tbeginner {
+            background: var(--tag-beg-bg);
+            color: var(--tag-beg-c)
+        }
+
+        .tmedium {
+            background: var(--tag-med-bg);
+            color: var(--tag-med-c)
+        }
+
+        .tadvanced {
+            background: var(--tag-adv-bg);
+            color: var(--tag-adv-c)
+        }
+
+        /* COMPANY HOVER TOOLTIP */
+        .co-wrap {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            cursor: default
+        }
+
+        .co-dots {
+            display: flex;
+            gap: 3px;
+            align-items: center
+        }
+
+        .co-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            border: 1.5px solid;
+            transition: transform 0.12s
+        }
+
+        .co-wrap:hover .co-dot {
+            transform: scale(1.3)
+        }
+
+        .co-tooltip {
+            position: absolute;
+            bottom: calc(100% + 6px);
+            left: 0;
+            background: var(--bg2);
+            border: 1px solid var(--border2);
+            border-radius: 8px;
+            padding: 8px 10px;
+            white-space: nowrap;
+            z-index: 200;
+            pointer-events: none;
+            opacity: 0;
+            transform: translateY(4px);
+            transition: opacity 0.15s, transform 0.15s;
+            box-shadow: var(--shadow);
+            min-width: 120px
+        }
+
+        .co-wrap:hover .co-tooltip {
+            opacity: 1;
+            transform: translateY(0)
+        }
+
+        .co-tooltip-title {
+            font-size: 9px;
+            font-weight: 700;
+            color: var(--text3);
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            margin-bottom: 5px
+        }
+
+        .co-tooltip-item {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 11px;
+            font-weight: 600;
+            padding: 2px 0
+        }
+
+        .co-tooltip-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            flex-shrink: 0
+        }
+
+        /* LEGEND */
+        .legend {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 16px;
+            padding: 10px 14px;
+            background: var(--card);
+            border-radius: 8px;
+            border: 1px solid var(--border)
+        }
+
+        .li {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 11px;
+            color: var(--text2)
+        }
+
+        @media(max-width:600px) {
+            .header {
+                padding: 12px 14px 10px
+            }
+
+            .content {
+                padding: 12px
+            }
+
+            .htitle {
+                font-size: 16px
+            }
+
+            .pct {
+                font-size: 24px
+            }
+
+            .filterbar {
+                padding: 8px 14px
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="header">
+        <div class="header-top">
+            <div>
+                <div class="eyebrow">90-Day Prep · End of Journey Checklist</div>
+                <div class="htitle">Senior Engineer Readiness</div>
+                <div class="hsub">Tick only when you'd be drilled on it live — not just when you've read it</div>
+            </div>
+            <div class="hright">
+                <div class="pct" id="pct">0%</div>
+                <div class="pctsub" id="cnt">0 / 0 done</div>
+                <div class="saved" id="sv">✓ saved</div>
+            </div>
+        </div>
+        <div class="masterbar">
+            <div class="masterfill" id="mbar" style="width:0%"></div>
+        </div>
+        <div class="cos">
+            <span class="cos-label">Targeting →</span>
+            <span class="cotag" style="color:#FF5630;border-color:#FF5630">Atlassian</span>
+            <span class="cotag" style="color:#06C167;border-color:#06C167">Uber</span>
+            <span class="cotag" style="color:#FF4444;border-color:#FF4444">Adobe</span>
+            <span class="cotag" style="color:#FF9900;border-color:#FF9900">Amazon</span>
+            <span class="cotag" style="color:#136ACD;border-color:#136ACD">Intuit</span>
+        </div>
+        <div class="actions">
+            <button class="theme-btn" id="theme-btn" onclick="toggleTheme()">🌙 Dark mode</button>
+            <button class="reset-btn" onclick="resetAll()">Reset all progress</button>
+        </div>
+    </div>
+
+    <div class="filterbar">
+        <span class="filter-label">Type</span>
+        <div class="filter-group" id="type-filters">
+            <button class="fbtn on-all" data-type="all">ALL</button>
+            <button class="fbtn" data-type="core">CORE</button>
+            <button class="fbtn" data-type="pattern">PATTERN</button>
+            <button class="fbtn" data-type="know">KNOW</button>
+            <button class="fbtn" data-type="behav">BEHAV</button>
+        </div>
+        <div class="filter-sep"></div>
+        <span class="filter-label">Level</span>
+        <div class="filter-group" id="diff-filters">
+            <button class="fbtn on-all" data-diff="all">ALL</button>
+            <button class="fbtn" data-diff="beginner">BEGINNER</button>
+            <button class="fbtn" data-diff="medium">MEDIUM</button>
+            <button class="fbtn" data-diff="advanced">ADVANCED</button>
+        </div>
+        <div class="filter-sep"></div>
+        <button class="fbtn" id="todo-btn" onclick="toggleTodo()">☐ TODO ONLY</button>
+        <span class="filter-count" id="filter-count"></span>
+    </div>
+
+    <div class="tabs" id="tabs"></div>
+
+    <div class="content">
+        <div class="legend">
+            <div class="li"><span class="tag tcore">CORE</span> must own deeply</div>
+            <div class="li"><span class="tag tpattern">PATTERN</span> apply under pressure</div>
+            <div class="li"><span class="tag tknow">KNOW</span> tradeoffs awareness</div>
+            <div class="li"><span class="tag tbehav">BEHAV</span> story ready</div>
+            <div class="li" style="margin-left:8px"><span class="tag tbeginner">BEGINNER</span></div>
+            <div class="li"><span class="tag tmedium">MEDIUM</span></div>
+            <div class="li"><span class="tag tadvanced">ADVANCED</span></div>
+            <div class="li" style="margin-left:8px;font-size:10px;color:var(--text3)">● hover dots = company relevance
+            </div>
+        </div>
+        <div id="bodies"></div>
+    </div>
+
+    <script>
+        const CO = { at: { label: "Atlassian", color: "#FF5630" }, ub: { label: "Uber", color: "#06C167" }, ad: { label: "Adobe", color: "#FF4444" }, am: { label: "Amazon", color: "#FF9900" }, in: { label: "Intuit", color: "#136ACD" } };
+
+        const SECS = [
+            {
+                key: "dsa", icon: "⚡", name: "DSA", color: "#BA7517", phases: [
+                    {
+                        label: "Phase 1 · Foundations — Week 1–3", items: [
+                            { id: "d01", t: "Big O: time & space complexity — analyze any code on the spot", g: "core", d: "beginner", co: ["at", "ub", "ad", "am", "in"] },
+                            { id: "d02", t: "Arrays: traversal, rotation, kadane's algorithm, prefix sums", g: "core", d: "beginner", co: ["at", "ub", "am"] },
+                            { id: "d03", t: "Strings: reversal, anagram checks, substring patterns", g: "core", d: "beginner", co: ["ad", "am", "in"] },
+                            { id: "d04", t: "Two Pointers: opposite ends, same direction, fast/slow", g: "pattern", d: "beginner", co: ["at", "ub", "am"] },
+                            { id: "d05", t: "Sliding Window: fixed size, variable size, when to shrink", g: "pattern", d: "medium", co: ["ub", "am", "in"] },
+                            { id: "d06", t: "Hashing: HashMap/HashSet — collision, load factor, O(1) tradeoffs", g: "core", d: "beginner", co: ["at", "ub", "ad", "am", "in"] },
+                            { id: "d07", t: "Linked Lists: singly, doubly, cycle detection, reversal", g: "core", d: "beginner", co: ["am", "ub"] },
+                            { id: "d08", t: "Fast/Slow Pointers (Floyd's): cycle detection, middle of list", g: "pattern", d: "medium", co: ["am"] },
+                            { id: "d09", t: "Stacks: monotonic stack, valid parentheses, next greater element", g: "core", d: "medium", co: ["at", "am", "ad"] },
+                            { id: "d10", t: "Queues & Deques: sliding window max, BFS foundation", g: "core", d: "beginner", co: ["at", "ub"] },
+                            { id: "d11", t: "Binary Search: basic, on answer space, rotated array", g: "pattern", d: "medium", co: ["at", "ub", "ad", "am", "in"] },
+                            { id: "d12", t: "Sorting: Merge Sort (stable), Quick Sort (fast), Heap Sort — the why behind each", g: "core", d: "medium", co: ["am", "ad"] },
+                        ]
+                    },
+                    {
+                        label: "Phase 2 · Trees & Graphs — Week 4–6", items: [
+                            { id: "d13", t: "Binary Tree traversals: inorder, preorder, postorder (recursive + iterative)", g: "core", d: "medium", co: ["at", "am", "ad"] },
+                            { id: "d14", t: "BFS / Level Order traversal — the queue mental model", g: "core", d: "medium", co: ["at", "ub", "am"] },
+                            { id: "d15", t: "Tree DFS patterns: path sum, LCA, diameter, depth", g: "pattern", d: "medium", co: ["am", "at"] },
+                            { id: "d16", t: "Binary Search Trees: insert, delete, search, validation", g: "core", d: "medium", co: ["am", "ad"] },
+                            { id: "d17", t: "Tries (Prefix Trees): insert, search, startsWith — powers Uber/Atlassian search", g: "core", d: "medium", co: ["ub", "at", "am"] },
+                            { id: "d18", t: "Heaps / Priority Queues: min/max heap, kth largest, merge k lists", g: "core", d: "medium", co: ["ub", "am", "at"] },
+                            { id: "d19", t: "Graph representation: adjacency list vs matrix — when to use which", g: "core", d: "medium", co: ["ub", "am", "at"] },
+                            { id: "d20", t: "Graph BFS: shortest path (unweighted), multi-source BFS — Uber routing foundation", g: "core", d: "medium", co: ["ub", "am", "at"] },
+                            { id: "d21", t: "Graph DFS: connected components, cycle detection, flood fill", g: "core", d: "medium", co: ["ub", "at", "am"] },
+                            { id: "d22", t: "Union Find / Disjoint Set: union by rank, path compression", g: "core", d: "medium", co: ["am", "at"] },
+                            { id: "d23", t: "Topological Sort: Kahn's (BFS) + DFS approach, cycle detection in DAG", g: "pattern", d: "advanced", co: ["at", "ub", "am"] },
+                            { id: "d24", t: "Dijkstra's Algorithm: shortest weighted path — core for Uber maps", g: "core", d: "advanced", co: ["ub", "am"] },
+                            { id: "d25", t: "Bellman-Ford: negative weights, why Dijkstra fails there", g: "know", d: "advanced", co: ["ub"] },
+                            { id: "d26", t: "Minimum Spanning Tree: Kruskal's + Prim's, when each is better", g: "know", d: "advanced", co: ["ub", "am"] },
+                        ]
+                    },
+                    {
+                        label: "Phase 3 · Advanced Patterns — Week 7–9", items: [
+                            { id: "d27", t: "Recursion: base case design, call stack mental model, tree of calls", g: "core", d: "medium", co: ["at", "am", "ad"] },
+                            { id: "d28", t: "Backtracking: decision tree, pruning, permutations/combinations/subsets", g: "pattern", d: "advanced", co: ["ad", "am", "at"] },
+                            { id: "d29", t: "DP 1D: climbing stairs, house robber, coin change — tabulation + memoization", g: "core", d: "advanced", co: ["am", "ad", "in"] },
+                            { id: "d30", t: "DP 2D: grid problems, edit distance, LCS — state definition is everything", g: "core", d: "advanced", co: ["am", "ad"] },
+                            { id: "d31", t: "DP Patterns: knapsack 0/1 + unbounded, LIS, palindrome substrings", g: "pattern", d: "advanced", co: ["am"] },
+                            { id: "d32", t: "Intervals: merge, insert, non-overlapping — Atlassian JIRA sprint/calendar", g: "pattern", d: "medium", co: ["at", "am", "in"] },
+                            { id: "d33", t: "Bit Manipulation: AND/OR/XOR tricks, bit masking, single number", g: "know", d: "advanced", co: ["ad", "am"] },
+                            { id: "d34", t: "Monotonic Stack/Queue: next greater element, largest rectangle in histogram", g: "pattern", d: "advanced", co: ["am", "ub"] },
+                            { id: "d35", t: "Segment Trees / BIT: range queries — know concept, implement once", g: "know", d: "advanced", co: ["am"] },
+                        ]
+                    }
+                ]
+            },
+            {
+                key: "lld", icon: "🏗", name: "LLD", color: "#0F6E56", phases: [
+                    {
+                        label: "Phase 1 · OOP & Principles — Week 1–3", items: [
+                            { id: "l01", t: "OOP Pillars: encapsulation, abstraction, inheritance, polymorphism — with real code", g: "core", d: "beginner", co: ["at", "ub", "ad", "am", "in"] },
+                            { id: "l02", t: "SOLID — Single Responsibility: one class, one reason to change", g: "core", d: "beginner", co: ["at", "ad", "am", "in"] },
+                            { id: "l03", t: "SOLID — Open/Closed: open for extension, closed for modification", g: "core", d: "medium", co: ["at", "ad", "am"] },
+                            { id: "l04", t: "SOLID — Liskov Substitution: subclasses must be safely substitutable", g: "core", d: "medium", co: ["ad", "am"] },
+                            { id: "l05", t: "SOLID — Interface Segregation: specific interfaces over fat ones", g: "core", d: "medium", co: ["at", "ad", "am", "in"] },
+                            { id: "l06", t: "SOLID — Dependency Inversion: depend on abstractions, not concretions", g: "core", d: "medium", co: ["at", "ub", "ad", "am", "in"] },
+                            { id: "l07", t: "Composition over Inheritance: when to embed vs inherit", g: "core", d: "medium", co: ["at", "ub", "ad"] },
+                            { id: "l08", t: "Clean Code: naming, function size, no magic numbers", g: "core", d: "beginner", co: ["at", "ad", "in"] },
+                            { id: "l09", t: "DRY, YAGNI, KISS — and when violating each is correct", g: "core", d: "beginner", co: ["at", "in", "am"] },
+                        ]
+                    },
+                    {
+                        label: "Phase 2 · Design Patterns — Week 4–6", items: [
+                            { id: "l10", t: "Singleton: thread-safe implementation, when NOT to use it", g: "pattern", d: "medium", co: ["at", "am", "ad"] },
+                            { id: "l11", t: "Factory & Abstract Factory: decouple object creation from usage", g: "pattern", d: "medium", co: ["at", "ad", "am", "in"] },
+                            { id: "l12", t: "Builder: complex object construction, fluent API", g: "pattern", d: "medium", co: ["at", "am", "in"] },
+                            { id: "l13", t: "Prototype: clone vs new, when copying is better", g: "know", d: "medium", co: ["ad"] },
+                            { id: "l14", t: "Adapter: make incompatible interfaces work — Adobe plugins, Atlassian integrations", g: "pattern", d: "medium", co: ["ad", "at", "in"] },
+                            { id: "l15", t: "Decorator: add behavior without modifying class — middleware, feature flags", g: "pattern", d: "medium", co: ["at", "ub", "ad", "am"] },
+                            { id: "l16", t: "Facade: simple interface over complex subsystem", g: "pattern", d: "medium", co: ["in", "am", "at"] },
+                            { id: "l17", t: "Proxy: lazy loading, access control, logging wrapper", g: "pattern", d: "medium", co: ["ub", "at", "am"] },
+                            { id: "l18", t: "Observer: event-driven, pub/sub — Atlassian webhooks, Intuit events", g: "pattern", d: "medium", co: ["at", "in", "am"] },
+                            { id: "l19", t: "Strategy: swap algorithms at runtime — Uber pricing, Adobe render pipelines", g: "pattern", d: "medium", co: ["ub", "ad", "at", "am"] },
+                            { id: "l20", t: "Command: encapsulate requests, undo/redo — Adobe Creative Suite core", g: "pattern", d: "advanced", co: ["ad", "at"] },
+                            { id: "l21", t: "State / FSM: object behavior from internal state — JIRA issue lifecycle", g: "pattern", d: "advanced", co: ["at", "in", "am"] },
+                            { id: "l22", t: "Chain of Responsibility: handler chain — middleware, auth pipelines", g: "pattern", d: "advanced", co: ["ub", "at", "am"] },
+                            { id: "l23", t: "Template Method: algorithm skeleton, subclass fills steps", g: "know", d: "medium", co: ["ad", "am"] },
+                        ]
+                    },
+                    {
+                        label: "Phase 3 · LLD Problems — Week 7–10", items: [
+                            { id: "l24", t: "LRU Cache: HashMap + DoublyLinkedList, O(1) get + put", g: "core", d: "medium", co: ["at", "ub", "ad", "am", "in"] },
+                            { id: "l25", t: "Rate Limiter: Token Bucket, Leaky Bucket, Sliding Window — code one fully", g: "core", d: "advanced", co: ["ub", "am", "at", "in"] },
+                            { id: "l26", t: "Parking Lot: multi-level, vehicle types, ticket generation", g: "core", d: "medium", co: ["am", "at", "ad"] },
+                            { id: "l27", t: "Auth Token Manager: issuance, refresh, revocation — YOUR EDGE", g: "core", d: "advanced", co: ["ub", "at", "am", "in"] },
+                            { id: "l28", t: "In-Memory Key-Value Store: TTL, eviction policies, thread-safety", g: "core", d: "advanced", co: ["am", "ub", "at"] },
+                            { id: "l29", t: "Notification System: multi-channel (push/email/SMS), template engine", g: "pattern", d: "medium", co: ["at", "in", "am"] },
+                            { id: "l30", t: "Pub/Sub System: topic routing, subscriber management", g: "pattern", d: "advanced", co: ["at", "ub", "in"] },
+                            { id: "l31", t: "JIRA-like Issue Tracker: state machine, sprint/epic hierarchy — Atlassian gold", g: "pattern", d: "advanced", co: ["at"] },
+                            { id: "l32", t: "Document Collaboration (Confluence-like): versioning, conflict resolution", g: "pattern", d: "advanced", co: ["at", "ad"] },
+                            { id: "l33", t: "Uber Driver Matching OOP: driver/rider models, match algorithm class design", g: "pattern", d: "advanced", co: ["ub"] },
+                            { id: "l34", t: "Vending Machine: state machine, inventory, payment flow", g: "pattern", d: "medium", co: ["am", "ad"] },
+                            { id: "l35", t: "Chess / Board Game: piece hierarchy, move validation, board state", g: "know", d: "medium", co: ["ad", "am"] },
+                        ]
+                    }
+                ]
+            },
+            {
+                key: "hld", icon: "🌐", name: "HLD / System Design", color: "#534AB7", phases: [
+                    {
+                        label: "Phase 1 · Building Blocks — Week 4–6", items: [
+                            { id: "h01", t: "Vertical vs Horizontal Scaling: tradeoffs, when each breaks down", g: "core", d: "beginner", co: ["at", "ub", "ad", "am", "in"] },
+                            { id: "h02", t: "Load Balancing: Round Robin, Least Connections, Consistent Hashing, L4 vs L7", g: "core", d: "medium", co: ["ub", "am", "at"] },
+                            { id: "h03", t: "Caching: write-through, write-back, write-around, TTL, eviction (LRU/LFU)", g: "core", d: "medium", co: ["at", "ub", "ad", "am", "in"] },
+                            { id: "h04", t: "CDN: edge caching, invalidation, push vs pull — Adobe assets, Atlassian attachments", g: "core", d: "medium", co: ["ad", "at", "am"] },
+                            { id: "h05", t: "CAP Theorem: C, A, P with real company examples for each trade", g: "core", d: "medium", co: ["ub", "am", "at", "in"] },
+                            { id: "h06", t: "PACELC: latency vs consistency even without partition", g: "core", d: "advanced", co: ["ub", "am"] },
+                            { id: "h07", t: "ACID vs BASE: guarantees of each, when eventual consistency is acceptable", g: "core", d: "medium", co: ["am", "in", "at"] },
+                            { id: "h08", t: "SQL vs NoSQL: column/document/graph/time-series — when to pick what", g: "core", d: "medium", co: ["at", "ub", "ad", "am", "in"] },
+                            { id: "h09", t: "Database Indexing: B-tree, LSM-tree, covering index, index costs", g: "core", d: "advanced", co: ["am", "at", "in"] },
+                            { id: "h10", t: "Database Replication: sync vs async, replication lag, read replicas", g: "core", d: "advanced", co: ["ub", "am", "at"] },
+                            { id: "h11", t: "Database Sharding: range, hash, directory-based, hotspot problem", g: "core", d: "advanced", co: ["ub", "am", "at"] },
+                            { id: "h12", t: "Consistent Hashing: virtual nodes, why it solves rebalancing", g: "core", d: "advanced", co: ["ub", "am"] },
+                            { id: "h13", t: "Message Queues: Kafka vs SQS/RabbitMQ, at-least-once vs exactly-once", g: "core", d: "medium", co: ["at", "ub", "am", "in"] },
+                            { id: "h14", t: "Kafka Deep: partitions, consumer groups, offset management, log compaction", g: "core", d: "advanced", co: ["ub", "am", "in"] },
+                            { id: "h15", t: "API Design: REST, idempotency, versioning, pagination — Atlassian REST standard", g: "core", d: "medium", co: ["at", "ub", "ad", "am", "in"] },
+                            { id: "h16", t: "gRPC vs REST vs GraphQL: tradeoffs, when each wins", g: "core", d: "medium", co: ["ub", "ad", "am"] },
+                            { id: "h17", t: "Bloom Filters: probabilistic membership, false positives vs negatives", g: "know", d: "advanced", co: ["ub", "am"] },
+                        ]
+                    },
+                    {
+                        label: "Phase 2 · Distributed Systems — Week 7–9", items: [
+                            { id: "h18", t: "Auth at Scale: JWT tradeoffs, OAuth flows, session vs token — YOUR EDGE", g: "core", d: "advanced", co: ["at", "ub", "ad", "am", "in"] },
+                            { id: "h19", t: "Distributed Caching: Redis architecture, Redis Cluster, cache stampede", g: "core", d: "advanced", co: ["ub", "am", "at", "in"] },
+                            { id: "h20", t: "Rate Limiting at Scale: per-user, per-IP, distributed Redis sliding window", g: "core", d: "advanced", co: ["ub", "at", "am", "in"] },
+                            { id: "h21", t: "Distributed Transactions: 2-Phase Commit (2PC), why it's fragile", g: "core", d: "advanced", co: ["am", "in", "ub"] },
+                            { id: "h22", t: "Saga Pattern: choreography vs orchestration, compensating transactions", g: "core", d: "advanced", co: ["am", "in", "ub"] },
+                            { id: "h23", t: "Event Sourcing: immutable event log, rebuilding state, audit trail — Intuit finance", g: "core", d: "advanced", co: ["in", "am", "at"] },
+                            { id: "h24", t: "CQRS: separate read/write models, eventual consistency implications", g: "core", d: "advanced", co: ["at", "in", "am"] },
+                            { id: "h25", t: "Circuit Breaker: closed/open/half-open states, resilience patterns", g: "core", d: "advanced", co: ["ub", "am", "at", "in"] },
+                            { id: "h26", t: "Service Discovery: client-side vs server-side, Consul, Kubernetes DNS", g: "core", d: "advanced", co: ["ub", "am", "at"] },
+                            { id: "h27", t: "Microservices: decomposition strategies, service boundaries, anti-patterns", g: "core", d: "advanced", co: ["ub", "am", "at", "in"] },
+                            { id: "h28", t: "API Gateway: routing, auth, rate limiting, SSL termination", g: "core", d: "medium", co: ["am", "ub", "at", "in"] },
+                            { id: "h29", t: "Observability: structured logging, RED metrics method, distributed tracing", g: "core", d: "medium", co: ["ub", "at", "am", "in"] },
+                            { id: "h30", t: "CDC & Debezium: change data capture, outbox pattern, Kafka integration — YOUR EDGE", g: "core", d: "advanced", co: ["in", "am", "ub"] },
+                            { id: "h31", t: "Strangler Fig Pattern: incremental legacy migration without downtime", g: "core", d: "advanced", co: ["in", "at", "am"] },
+                            { id: "h32", t: "Geo-Spatial Systems: geohashing, quad trees, proximity queries — Uber core", g: "core", d: "advanced", co: ["ub"] },
+                            { id: "h33", t: "Consensus Algorithms: Raft vs Paxos — conceptual understanding", g: "know", d: "advanced", co: ["ub", "am"] },
+                        ]
+                    },
+                    {
+                        label: "Phase 3 · Company-Targeted Design Problems — Week 7–12", items: [
+                            { id: "h34", t: "URL Shortener: hashing, collision, redirect, analytics", g: "core", d: "medium", co: ["at", "am", "in"] },
+                            { id: "h35", t: "Twitter / Feed System: fanout on write vs read, timeline at scale", g: "core", d: "advanced", co: ["ub", "am", "ad"] },
+                            { id: "h36", t: "Uber Ride Matching: geo-sharding, driver supply/demand, surge pricing", g: "core", d: "advanced", co: ["ub"] },
+                            { id: "h37", t: "Uber ETA / Maps: shortest path at scale, real-time traffic, Dijkstra + A*", g: "core", d: "advanced", co: ["ub"] },
+                            { id: "h38", t: "JIRA / Issue Tracker: workflow engine, search indexing, permission model", g: "core", d: "advanced", co: ["at"] },
+                            { id: "h39", t: "Confluence / Wiki: real-time collab, version history, full-text search", g: "core", d: "advanced", co: ["at"] },
+                            { id: "h40", t: "Amazon Product Recommendations: collaborative filtering, real-time vs batch", g: "core", d: "advanced", co: ["am"] },
+                            { id: "h41", t: "Amazon Cart / Checkout: inventory lock, idempotency, payment flow", g: "core", d: "advanced", co: ["am"] },
+                            { id: "h42", t: "Adobe Creative Cloud Sync: chunked upload, delta sync, conflict resolution", g: "core", d: "advanced", co: ["ad"] },
+                            { id: "h43", t: "Intuit TurboTax / QuickBooks: audit trail, financial consistency, multi-tenant", g: "core", d: "advanced", co: ["in"] },
+                            { id: "h44", t: "WhatsApp / Chat: WebSockets, message delivery guarantees, presence", g: "core", d: "advanced", co: ["ub", "am", "at"] },
+                            { id: "h45", t: "Search Autocomplete: Trie at scale, ranking, personalization", g: "core", d: "advanced", co: ["at", "ub", "am", "ad"] },
+                            { id: "h46", t: "Distributed Rate Limiter: Redis sliding window, multi-region consistency", g: "core", d: "advanced", co: ["ub", "am", "at", "in"] },
+                            { id: "h47", t: "Auth System at Scale: Hydra/Kratos → distributed auth design — YOUR EDGE", g: "core", d: "advanced", co: ["at", "ub", "am", "in"] },
+                            { id: "h48", t: "Distributed Job Scheduler: at-least-once, idempotency, leader election", g: "core", d: "advanced", co: ["am", "at", "in"] },
+                            { id: "h49", t: "Payment System: idempotency keys, double-spend prevention, audit log", g: "core", d: "advanced", co: ["in", "am"] },
+                            { id: "h50", t: "File Storage (S3-like): chunking, deduplication, versioning", g: "know", d: "advanced", co: ["am", "ad"] },
+                        ]
+                    }
+                ]
+            },
+            {
+                key: "go", icon: "🔵", name: "Go & Concurrency", color: "#185FA5", phases: [
+                    {
+                        label: "Phase 1 · Core Language — Week 1–4", items: [
+                            { id: "g01", t: "Interfaces: implicit implementation, nil interface gotcha, empty interface/any", g: "core", d: "medium", co: ["ub", "at", "am"] },
+                            { id: "g02", t: "Structs: embedding vs inheritance, method sets, pointer vs value receivers", g: "core", d: "medium", co: ["ub", "at", "am"] },
+                            { id: "g03", t: "Error handling: sentinel errors, error wrapping (%w), errors.Is / errors.As", g: "core", d: "medium", co: ["ub", "at", "am"] },
+                            { id: "g04", t: "Custom error types: implementing Error() interface, adding structured context", g: "core", d: "medium", co: ["ub", "at"] },
+                            { id: "g05", t: "Defer: execution order, defer in loops (trap), cleanup patterns", g: "core", d: "medium", co: ["ub", "am"] },
+                            { id: "g06", t: "Panic & Recover: when to use (never normal flow), recover in middleware", g: "core", d: "medium", co: ["ub", "at"] },
+                            { id: "g07", t: "Generics (1.18+): type parameters, constraints, when they hurt readability", g: "core", d: "advanced", co: ["ub", "at"] },
+                            { id: "g08", t: "Slices: underlying array, append gotchas, copy semantics, 3-index slicing", g: "core", d: "medium", co: ["ub", "at", "am"] },
+                            { id: "g09", t: "Maps: nil map panic, iteration order randomness, map-as-set pattern", g: "core", d: "beginner", co: ["ub", "at"] },
+                            { id: "g10", t: "Testing: table-driven tests, testify, httptest, benchmarks, -race flag", g: "core", d: "medium", co: ["ub", "at", "am"] },
+                        ]
+                    },
+                    {
+                        label: "Phase 2 · Concurrency Mastery — Week 4–8", items: [
+                            { id: "g11", t: "Goroutines: M:N scheduler, goroutine leak — what it is and how to detect", g: "core", d: "medium", co: ["ub", "at", "am"] },
+                            { id: "g12", t: "Channels: unbuffered (sync), buffered (async), directional channels", g: "core", d: "medium", co: ["ub", "at"] },
+                            { id: "g13", t: "Channel patterns: done channel, quit channel, nil channel trick", g: "core", d: "advanced", co: ["ub", "at"] },
+                            { id: "g14", t: "Select statement: non-blocking with default, priority select, timeout", g: "core", d: "medium", co: ["ub", "at", "am"] },
+                            { id: "g15", t: "sync.Mutex vs sync.RWMutex: when RW wins, lock contention, lock inversion", g: "core", d: "advanced", co: ["ub", "at", "am"] },
+                            { id: "g16", t: "sync.WaitGroup: counter semantics, Add before goroutine launch (not inside)", g: "core", d: "medium", co: ["ub", "at"] },
+                            { id: "g17", t: "sync.Once: lazy initialization, thread-safe singleton in Go", g: "core", d: "medium", co: ["ub", "at"] },
+                            { id: "g18", t: "sync.Map: when to prefer over mutex+map, range caveat", g: "core", d: "advanced", co: ["ub", "am"] },
+                            { id: "g19", t: "sync/atomic: lockless counter, compare-and-swap (CAS)", g: "core", d: "advanced", co: ["ub", "am"] },
+                            { id: "g20", t: "context.Context: cancellation propagation, WithTimeout, WithDeadline, WithValue", g: "core", d: "advanced", co: ["ub", "at", "am"] },
+                            { id: "g21", t: "Data races: go -race flag, what races look like, memory visibility model", g: "core", d: "advanced", co: ["ub", "at", "am"] },
+                            { id: "g22", t: "Worker Pool pattern: bounded goroutines, job/result channels", g: "pattern", d: "advanced", co: ["ub", "at", "am"] },
+                            { id: "g23", t: "Pipeline pattern: stage-by-stage processing, cancellation at any stage", g: "pattern", d: "advanced", co: ["ub", "at"] },
+                            { id: "g24", t: "Fan-Out / Fan-In: distribute work, merge results from multiple goroutines", g: "pattern", d: "advanced", co: ["ub", "am"] },
+                            { id: "g25", t: "Semaphore pattern: limit concurrency using buffered channel", g: "pattern", d: "advanced", co: ["ub", "at"] },
+                            { id: "g26", t: "errgroup: parallel goroutines with error collection, context cancellation", g: "pattern", d: "advanced", co: ["ub", "at", "am"] },
+                        ]
+                    },
+                    {
+                        label: "Phase 3 · Production Go — Week 8–12", items: [
+                            { id: "g27", t: "HTTP server patterns: middleware chain, graceful shutdown, handler interfaces", g: "core", d: "advanced", co: ["ub", "at", "am"] },
+                            { id: "g28", t: "Middleware: context passing, request ID, auth, logging — YOUR EDGE", g: "core", d: "advanced", co: ["ub", "at", "am"] },
+                            { id: "g29", t: "Profiling: pprof CPU + memory, flame graphs, goroutine leak detection", g: "core", d: "advanced", co: ["ub", "at"] },
+                            { id: "g30", t: "Memory management: GC pressure, escape analysis, stack vs heap allocation", g: "core", d: "advanced", co: ["ub", "am"] },
+                            { id: "g31", t: "Dependency injection: manual DI in Go (no magic frameworks), wire", g: "core", d: "medium", co: ["at", "am", "in"] },
+                            { id: "g32", t: "Configuration patterns: env vars, Viper, config struct with validation", g: "core", d: "medium", co: ["ub", "at", "am"] },
+                            { id: "g33", t: "Module system: go.mod, replace directives, vendoring, version pinning", g: "core", d: "medium", co: ["ub", "at", "am"] },
+                            { id: "g34", t: "Build constraints, cross-compilation, CGO tradeoffs", g: "know", d: "advanced", co: ["am", "at"] },
+                            { id: "g35", t: "Reflection: when necessary (serialization/testing), why to avoid otherwise", g: "know", d: "advanced", co: ["am", "at"] },
+                        ]
+                    }
+                ]
+            },
+            {
+                key: "behav", icon: "🎤", name: "Behavioral", color: "#993556", phases: [
+                    {
+                        label: "Amazon Leadership Principles — every one needs a real STAR story", items: [
+                            { id: "b01", t: "Customer Obsession: went beyond the spec to serve the real user need", g: "behav", d: "medium", co: ["am"] },
+                            { id: "b02", t: "Ownership: took responsibility beyond your role, didn't pass the buck", g: "behav", d: "medium", co: ["am", "at", "in"] },
+                            { id: "b03", t: "Invent & Simplify: built something new or dramatically simplified a system", g: "behav", d: "medium", co: ["am", "ub", "ad"] },
+                            { id: "b04", t: "Are Right, A Lot: made a correct call with incomplete data", g: "behav", d: "medium", co: ["am"] },
+                            { id: "b05", t: "Learn and Be Curious: self-taught something critical, changed your mind from data", g: "behav", d: "beginner", co: ["am", "at", "ub"] },
+                            { id: "b06", t: "Hire and Develop the Best: raised the bar on your team, mentored someone", g: "behav", d: "medium", co: ["am", "in"] },
+                            { id: "b07", t: "Insist on Highest Standards: pushed back on 'good enough', caught a quality issue", g: "behav", d: "medium", co: ["am", "ad", "at"] },
+                            { id: "b08", t: "Think Big: proposed or drove an initiative beyond your immediate scope", g: "behav", d: "medium", co: ["am", "ub"] },
+                            { id: "b09", t: "Bias for Action: shipped with 70% information, calculated risk that paid off", g: "behav", d: "medium", co: ["am", "ub", "at"] },
+                            { id: "b10", t: "Frugality: accomplished more with less, removed waste from a process", g: "behav", d: "medium", co: ["am", "in"] },
+                            { id: "b11", t: "Earn Trust: delivered a hard commitment, transparent about a failure", g: "behav", d: "medium", co: ["am", "in", "at"] },
+                            { id: "b12", t: "Dive Deep: traced a production bug to root cause others missed", g: "behav", d: "medium", co: ["am", "ub", "at"] },
+                            { id: "b13", t: "Have Backbone / Disagree & Commit: pushed back on a decision then committed fully", g: "behav", d: "medium", co: ["am", "at"] },
+                            { id: "b14", t: "Deliver Results: hit a goal despite obstacles, recovered a slipping project", g: "behav", d: "medium", co: ["am", "in", "at"] },
+                            { id: "b15", t: "Strive to be Earth's Best Employer: improved team culture, reduced friction", g: "behav", d: "medium", co: ["am"] },
+                            { id: "b16", t: "Success and Scale Bring Broad Responsibility: considered 2nd order effects", g: "behav", d: "advanced", co: ["am", "ub"] },
+                        ]
+                    },
+                    {
+                        label: "Universal Senior Stories — all 5 companies", items: [
+                            { id: "b17", t: "STAR format drilled: Situation → Task → Action → Result — every story under 2 min", g: "behav", d: "beginner", co: ["at", "ub", "ad", "am", "in"] },
+                            { id: "b18", t: "Conflict story: disagreed with a technical decision, handled it constructively", g: "behav", d: "medium", co: ["at", "ub", "ad", "am", "in"] },
+                            { id: "b19", t: "Failure story: something you built that failed in production, what you learned", g: "behav", d: "medium", co: ["at", "ub", "ad", "am", "in"] },
+                            { id: "b20", t: "Influence without authority: got alignment without being the official lead", g: "behav", d: "medium", co: ["at", "ub", "am", "in"] },
+                            { id: "b21", t: "Ambiguity story: drove clarity and direction in a poorly-defined problem", g: "behav", d: "advanced", co: ["at", "ub", "ad", "am"] },
+                            { id: "b22", t: "Scale story: designed or migrated something that handled 10x growth", g: "behav", d: "advanced", co: ["ub", "am", "at", "in"] },
+                            { id: "b23", t: "Atlassian: Open company, no BS — story for each of their published values", g: "behav", d: "medium", co: ["at"] },
+                            { id: "b24", t: "Intuit: Design for Delight — customer empathy driving a technical decision", g: "behav", d: "medium", co: ["in"] },
+                            { id: "b25", t: "Uber: Why move fast matters — story of shipping under pressure, ops mindset", g: "behav", d: "medium", co: ["ub"] },
+                            { id: "b26", t: "Adobe: Creativity + craft — caring about quality of output, not just shipping", g: "behav", d: "medium", co: ["ad"] },
+                            { id: "b27", t: "Why this company: researched mission, recent eng blog, product you use — for each", g: "behav", d: "beginner", co: ["at", "ub", "ad", "am", "in"] },
+                        ]
+                    },
+                    {
+                        label: "Evergreen Engineering Depth — build throughout all 90 days", items: [
+                            { id: "e01", t: "Systems Thinking: trace any request end-to-end in an unfamiliar system", g: "core", d: "advanced", co: ["at", "ub", "ad", "am", "in"] },
+                            { id: "e02", t: "Debugging Methodology: bisect, isolate, reproduce — structured not random", g: "core", d: "medium", co: ["at", "ub", "am", "in"] },
+                            { id: "e03", t: "Security Mindset: OWASP Top 10, trust boundaries, principle of least privilege", g: "core", d: "medium", co: ["at", "ub", "am", "in"] },
+                            { id: "e04", t: "Performance Profiling: CPU vs memory vs I/O — identify the actual bottleneck", g: "core", d: "advanced", co: ["ub", "at", "am", "ad"] },
+                            { id: "e05", t: "DB Query Optimization: EXPLAIN plans, N+1 problem, index strategy", g: "core", d: "advanced", co: ["at", "in", "am", "ub"] },
+                            { id: "e06", t: "Testing Philosophy: test pyramid (unit/integration/e2e), what to mock", g: "core", d: "medium", co: ["at", "ad", "in", "am"] },
+                            { id: "e07", t: "Incident RCA: blameless postmortem, 5 whys, timeline construction", g: "core", d: "medium", co: ["ub", "am", "at"] },
+                            { id: "e08", t: "Architecture Decision Records (ADRs): document the why, not just the what", g: "core", d: "medium", co: ["at", "in", "ad"] },
+                            { id: "e09", t: "CI/CD Mental Model: build → test → deploy → monitor as a feedback loop", g: "core", d: "medium", co: ["at", "ub", "am", "in"] },
+                            { id: "e10", t: "Containers & K8s: image layering, resource limits, readiness vs liveness probes", g: "core", d: "medium", co: ["ub", "at", "am"] },
+                            { id: "e11", t: "Networking: TCP/UDP, HTTP/2, TLS handshake, DNS — trace a slow request", g: "core", d: "medium", co: ["ub", "at", "am", "ad"] },
+                            { id: "e12", t: "AI Collaboration: use AI to 10x code review speed; know when it's confidently wrong", g: "core", d: "beginner", co: ["at", "ub", "ad", "am", "in"] },
+                        ]
+                    }
+                ]
+            }
+        ];
+
+        let checked = {}, activeTab = "dsa", typeFilter = "all", diffFilter = "all", todoOnly = false;
+
+        function load() {
+            try { const r = localStorage.getItem("prep90_v4"); if (r) checked = JSON.parse(r); } catch (e) { }
+            const th = localStorage.getItem("prep90_theme") || "dark";
+            document.documentElement.setAttribute("data-theme", th);
+            updateThemeBtn(th);
+            buildAll(); applyFilters();
+        }
+
+        function save() {
+            try {
+                localStorage.setItem("prep90_v4", JSON.stringify(checked));
+                const el = document.getElementById("sv"); el.classList.add("on");
+                setTimeout(() => el.classList.remove("on"), 1400);
+            } catch (e) { }
+        }
+
+        function toggleTheme() {
+            const cur = document.documentElement.getAttribute("data-theme");
+            const next = cur === "dark" ? "light" : "dark";
+            document.documentElement.setAttribute("data-theme", next);
+            localStorage.setItem("prep90_theme", next);
+            updateThemeBtn(next);
+        }
+        function updateThemeBtn(th) {
+            const btn = document.getElementById("theme-btn");
+            if (btn) btn.innerHTML = th === "dark" ? "☀️ Light mode" : "🌙 Dark mode";
+        }
+
+        function resetAll() {
+            if (!confirm("Reset all progress? This cannot be undone.")) return;
+            checked = {}; save(); applyFilters();
+        }
+
+        function allItems() { return SECS.flatMap(s => s.phases.flatMap(p => p.items)); }
+        function secItems(key) { return SECS.find(s => s.key === key).phases.flatMap(p => p.items); }
+        function doneOf(items) { return items.filter(i => checked[i.id]).length; }
+
+        function itemVisible(item) {
+            const typeOk = typeFilter === "all" || item.g === typeFilter;
+            const diffOk = diffFilter === "all" || item.d === diffFilter;
+            const todoOk = !todoOnly || !checked[item.id];
+            return typeOk && diffOk && todoOk;
+        }
+
+        function applyFilters() {
+            const all = allItems(), total = all.length, done = doneOf(all), pct = Math.round(done / total * 100);
+            document.getElementById("pct").textContent = pct + "%";
+            document.getElementById("mbar").style.width = pct + "%";
+
+            let visCount = 0;
+            all.forEach(item => {
+                const row = document.getElementById("r_" + item.id);
+                const box = document.getElementById("bx_" + item.id);
+                if (!row) return;
+                const vis = itemVisible(item);
+                row.classList.toggle("hidden", !vis);
+                if (vis) visCount++;
+                if (box) {
+                    if (checked[item.id]) { row.classList.add("done"); box.classList.add("on"); box.textContent = "✓"; }
+                    else { row.classList.remove("done"); box.classList.remove("on"); box.textContent = ""; }
+                }
+            });
+
+            const visibleDone = all.filter(i => itemVisible(i) && checked[i.id]).length;
+            document.getElementById("cnt").textContent = done + " / " + total + " done";
+            document.getElementById("filter-count").textContent =
+                (typeFilter !== "all" || diffFilter !== "all" || todoOnly) ? `showing ${visCount} items` : "";
+
+            SECS.forEach(s => {
+                const si = secItems(s.key), sd = doneOf(si), sp = Math.round(sd / si.length * 100);
+                const bar = document.getElementById("sbar_" + s.key);
+                const cnt = document.getElementById("scnt_" + s.key);
+                if (bar) bar.style.width = sp + "%";
+                if (cnt) cnt.textContent = sd + "/" + si.length + " done";
+                const tab = document.getElementById("tab_" + s.key);
+                if (tab) tab.querySelector(".tab-badge").textContent = sd + "/" + si.length;
+
+                s.phases.forEach(p => {
+                    const phaseId = "phase_" + s.key + "_" + p.items[0].id;
+                    const phaseEl = document.getElementById(phaseId);
+                    if (!phaseEl) return;
+                    const anyVisible = p.items.some(item => itemVisible(item));
+                    phaseEl.style.display = anyVisible ? "block" : "none";
+                });
+            });
+        }
+
+        function setTypeFilter(v) {
+            typeFilter = v;
+            document.querySelectorAll("[data-type]").forEach(b => {
+                b.className = "fbtn" + (b.dataset.type === v ? " on-" + v : "");
+            });
+            applyFilters();
+        }
+
+        function setDiffFilter(v) {
+            diffFilter = v;
+            document.querySelectorAll("[data-diff]").forEach(b => {
+                b.className = "fbtn" + (b.dataset.diff === v ? " on-" + v : "");
+            });
+            applyFilters();
+        }
+
+        function toggleTodo() {
+            todoOnly = !todoOnly;
+            const btn = document.getElementById("todo-btn");
+            btn.className = "fbtn" + (todoOnly ? " on-todo" : "");
+            btn.textContent = todoOnly ? "☑ TODO ONLY" : "☐ TODO ONLY";
+            applyFilters();
+        }
+
+        function switchTab(key) {
+            activeTab = key;
+            SECS.forEach(s => {
+                const tab = document.getElementById("tab_" + s.key), body = document.getElementById("body_" + s.key);
+                if (!tab || !body) return;
+                if (s.key === key) { tab.classList.add("on"); body.classList.add("on"); tab.style.borderBottomColor = s.color; tab.style.color = s.color; }
+                else { tab.classList.remove("on"); body.classList.remove("on"); tab.style.borderBottomColor = "transparent"; tab.style.color = ""; }
+            });
+        }
+
+        function makeCoTooltip(cos) {
+            const dots = cos.map(c => `<div class="co-dot" style="background:${CO[c].color};border-color:${CO[c].color}"></div>`).join("");
+            const rows = cos.map(c => `<div class="co-tooltip-item"><div class="co-tooltip-dot" style="background:${CO[c].color}"></div>${CO[c].label}</div>`).join("");
+            return `<div class="co-wrap"><div class="co-dots">${dots}</div><div class="co-tooltip"><div class="co-tooltip-title">Relevant for</div>${rows}</div></div>`;
+        }
+
+        function buildAll() {
+            const tabsEl = document.getElementById("tabs"), bodiesEl = document.getElementById("bodies");
+            tabsEl.innerHTML = ""; bodiesEl.innerHTML = "";
+            SECS.forEach((s, si) => {
+                const items = secItems(s.key), done = doneOf(items);
+                const tab = document.createElement("button");
+                tab.className = "tab" + (si === 0 ? " on" : "");
+                tab.id = "tab_" + s.key;
+                tab.innerHTML = s.icon + " " + s.name + ` <span class="tab-badge">${done}/${items.length}</span>`;
+                tab.style.borderBottomColor = si === 0 ? s.color : "transparent";
+                tab.style.color = si === 0 ? s.color : "";
+                tab.addEventListener("click", () => switchTab(s.key));
+                tabsEl.appendChild(tab);
+
+                const body = document.createElement("div");
+                body.className = "sec-body" + (si === 0 ? " on" : "");
+                body.id = "body_" + s.key;
+                const secDone = doneOf(items), secPct = Math.round(secDone / items.length * 100);
+                body.innerHTML = `<div class="sec-stats"><span class="ss-name">${s.icon} ${s.name}</span><div class="ss-bar"><div class="ss-fill" id="sbar_${s.key}" style="background:${s.color};width:${secPct}%"></div></div><span class="ss-stat" id="scnt_${s.key}">${secDone}/${items.length} done</span></div>`;
+
+                s.phases.forEach(p => {
+                    const phaseWrap = document.createElement("div");
+                    phaseWrap.id = "phase_" + s.key + "_" + p.items[0].id;
+                    const plbl = document.createElement("div");
+                    plbl.className = "phase-lbl"; plbl.textContent = p.label;
+                    phaseWrap.appendChild(plbl);
+                    p.items.forEach(item => {
+                        const row = document.createElement("div");
+                        row.className = "item" + (checked[item.id] ? " done" : "") + (itemVisible(item) ? "" : " hidden");
+                        row.id = "r_" + item.id; row.dataset.id = item.id;
+                        const tagCls = item.g === "behav" ? "tbehav" : "t" + item.g;
+                        const diffCls = "t" + item.d;
+                        row.innerHTML = `<div class="box${checked[item.id] ? " on" : ""}" id="bx_${item.id}">${checked[item.id] ? "✓" : ""}</div>
+          <div style="flex:1">
+            <div class="itext">${item.t}</div>
+            <div class="imeta">${makeCoTooltip(item.co)}<span class="tag ${tagCls}">${item.g.toUpperCase()}</span><span class="tag ${diffCls}">${item.d.toUpperCase()}</span></div>
+          </div>`;
+                        row.addEventListener("click", () => { checked[item.id] = !checked[item.id]; save(); applyFilters(); });
+                        phaseWrap.appendChild(row);
+                    });
+                    body.appendChild(phaseWrap);
+                });
+                bodiesEl.appendChild(body);
+            });
+
+            document.querySelectorAll("[data-type]").forEach(b => {
+                b.addEventListener("click", () => setTypeFilter(b.dataset.type));
+            });
+            document.querySelectorAll("[data-diff]").forEach(b => {
+                b.addEventListener("click", () => setDiffFilter(b.dataset.diff));
+            });
+        }
+
+        load();
+    </script>
+</body>
+
+</html>
